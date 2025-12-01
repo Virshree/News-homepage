@@ -1,21 +1,20 @@
 const menuIcon = document.querySelector(".menu-icon");
 const menuClose = document.querySelector(".menu-close");
-const showNav = document.querySelector("#show-Nav");
-
-let showMenu = false;
-
-//menuicon-open
-//shownav-open
+const nav = document.querySelector("#show-Nav");
+const overlay = document.getElementById("overlay");
 
 menuIcon.addEventListener("click", () => {
- showMenu=!showMenu;
- showNav.style.display="block";
- menuIcon.style.display="none"
-    menuClose.style.display="block"
+  nav.style.display = "flex";
+  menuIcon.style.display = "none";
+  menuClose.style.display = "block";
+  overlay.style.display = "block";  // show overlay
+
 });
-menuClose.addEventListener("click",()=>{
-    showMenu=false;
-    menuIcon.style.display="block";
-    showNav.style.display="none";
-    menuClose.style.display="none";
-})
+
+menuClose.addEventListener("click", () => {
+  nav.style.display = "none";
+  menuIcon.style.display = "block";
+  menuClose.style.display = "none";
+  overlay.style.display = "none";  // hide overlay
+
+});
